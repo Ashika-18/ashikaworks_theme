@@ -41,6 +41,27 @@ add_action('after_switch_theme', function () {
 
 add_action('init', 'ashika_register_works');
 
+function ashika_public_site_url($url) {
+    if (!is_string($url)) {
+        return '';
+    }
+
+    $url = trim($url);
+    while (substr($url, -3) === '%20' || substr($url, -1) === ' ') {
+        $url = trim(substr($url, -3) === '%20' ? substr($url, 0, -3) : substr($url, 0, -1));
+    }
+    if ($url === '') {
+        return '';
+    }
+
+    $host = wp_parse_url($url, PHP_URL_HOST);
+    if (is_string($host) && strtolower($host) === 'dance-school.ashikaworks.com') {
+        return 'https://dance-school.ashikaworks.com/';
+    }
+
+    return esc_url_raw($url);
+}
+
 function ashika_register_works_url_meta() {
     $auth = function () {
         return current_user_can('edit_posts');
@@ -49,7 +70,7 @@ function ashika_register_works_url_meta() {
         'type'              => 'string',
         'single'            => true,
         'show_in_rest'      => true,
-        'sanitize_callback' => 'esc_url_raw',
+        'sanitize_callback' => 'ashika_public_site_url',
         'auth_callback'     => $auth,
     );
 
@@ -103,7 +124,7 @@ function ashika_save_figma_url($post_id) {
 
     $fields = array('figma_url', 'site_url');
     foreach ($fields as $field) {
-        $url = isset($_POST[$field]) ? esc_url_raw(wp_unslash($_POST[$field])) : '';
+        $url = isset($_POST[$field]) ? ashika_public_site_url(wp_unslash($_POST[$field])) : '';
         if ($url === '') {
             delete_post_meta($post_id, $field);
             continue;

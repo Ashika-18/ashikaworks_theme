@@ -22,7 +22,7 @@ get_header();
             <?php endif; ?>
             <div class="entry-content">
                 <?php
-                $site_url = get_post_meta(get_the_ID(), 'site_url', true);
+                $site_url = ashika_public_site_url(get_post_meta(get_the_ID(), 'site_url', true));
                 $content = apply_filters('the_content', get_the_content());
                 if (is_string($site_url) && $site_url !== '') {
                     $site_row = '<tr><td>' . esc_html('URL') . '</td><td><a href="' . esc_url($site_url) . '" target="_blank" rel="noopener noreferrer">' . esc_html($site_url) . '</a></td></tr>';

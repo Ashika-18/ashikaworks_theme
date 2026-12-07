@@ -770,10 +770,16 @@ a {
 }
 
 .contact-line-note {
+  max-width: 40em;
   margin-top: 12px;
+  margin-inline: auto;
   color: #555;
   font-size: 13px;
   line-height: 1.7;
+}
+
+.contact-line-note + .contact-meta {
+  margin-top: 16px;
 }
 
 .line-consult {

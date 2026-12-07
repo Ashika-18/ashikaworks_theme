@@ -35,7 +35,8 @@ $footer_image = ashika_image_uri('footer.jpg');
         <p class="contact-reassure">丸投げでも安心です。言葉をそろえながら、隣で進めます。</p>
         <hr class="contact-rule">
         <h3 class="contact-message">まずはお話を聞かせてください</h3>
-        <p class="contact-meta">対応：全国の建設業・運送業の事業者様（オンライン・対面どちらも対応）</p>
+        <p class="contact-meta">対応：全国の事業者様<br>（建設業・運送業を中心に、業種を問わずオンライン・対面どちらも対応）</p>
+        <p class="contact-line-note">※建設・運送業界の制作を得意としておりますが、他業種のホームページ制作・運用も幅広く承っております。まずはお気軽にご相談ください。</p>
         <p class="contact-meta">LINE受付：24時間・年中無休で送信いただけます（※返信は2営業日以内にお送りいたします）</p>
         <a class="button button-gold button-large" href="<?php echo esc_url(ashika_line_url()); ?>" target="_blank" rel="noopener noreferrer">LINEで無料相談する</a>
         <p class="contact-line-note">※普段お使いのLINEから、一言メッセージを送るだけでお気軽にご相談いただけます。</p>
@@ -64,7 +65,7 @@ $footer_image = ashika_image_uri('footer.jpg');
                 </ul>
             </nav>
         </div>
-        <p class="footer-tagline">Ashika Works（アシカワークス）｜建設・運送業界に特化した、現場に寄り添うWeb制作パートナー</p>
+        <p class="footer-tagline">Ashika Works（アシカワークス）｜建設・運送業界に強い、現場に寄り添うWeb制作パートナー（他業種も対応可）</p>
         <p class="footer-copy">&copy; <?php echo esc_html(gmdate('Y')); ?> Ashika Works All Rights Reserved.</p>
     </div>
 </footer>

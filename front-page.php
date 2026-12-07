@@ -22,20 +22,27 @@ $gallery = array(
     array('file' => 'gallery-05.jpg', 'alt' => '完成したサイトを確認している手元'),
 );
 
+$concerns = array(
+    '求人を出しても、若手職人やドライバーの応募が全く来ない',
+    '昔作ったホームページが古いままで、元請けや新規の荷主に社名検索されるのが恥ずかしい',
+    '他の制作会社に相談したが、業界のことが全く通じず疲れてしまった',
+    '現場や日々の業務が忙しすぎて、ホームページ作成に時間を割けない',
+);
+
 $strengths = array(
     array(
-        'title' => '専門用語を使わない丁寧な対話',
-        'text'  => '聞き慣れない言葉は、その場で言い換えます。強みも伝えたいことも、いつもの言葉で整理してから形にします。',
+        'title' => '建設15年・運送17年の業界理解',
+        'text'  => '「常用」「一式」「2024年問題」「配車」など、業界特有の言葉もそのままお話しください。現場の苦労や強みを汲み取り、発注者や求職者に響く言葉へ翻訳します。',
         'slug'  => 'promise-dialogue',
     ),
     array(
-        'title' => '既製品ではない完全オリジナル設計',
-        'text'  => 'ひな形の色を変えるだけにはしません。お客さんの動きに合わせ、順番も見た目も一から組み立てます。',
+        'title' => '採用・元請け対策に特化したオリジナル設計',
+        'text'  => '綺麗なだけのサイトは作りません。「ドライバーや職人が応募したくなる」「元請けや荷主に安心感を与える」など、御社の課題解決に直結する構成を一から組み立てます。',
         'slug'  => 'promise-design',
     ),
     array(
-        'title' => '公開後の運用・集客まで伴走',
-        'text'  => '公開の日がゴールではありません。文章の直し方も、地域に知ってもらう動きも、続けられる形で支えます。',
+        'title' => '現場が忙しくても安心の丸投げ・伴走サポート',
+        'text'  => '現場や配車で忙しい社長の手を煩わせません。ヒアリングをもとに文章作成から公開後の更新・集客まで、隣で支えるパートナーとして伴走します。',
         'slug'  => 'promise-support',
     ),
 );
@@ -96,13 +103,13 @@ $fallback_works = array(
                 </div>
             </div>
 
-            <p class="fv-vertical">想いを伝える<span class="is-gold">、</span>WEB制作<span class="is-gold">。</span></p>
+            <p class="fv-vertical">現場がわかる<span class="is-gold">、</span>ＷＥＢ制作<span class="is-gold">。</span></p>
 
             <div class="fv-side">
                 <div class="fv-lead">
-                    <p>専門用語は使いません。<br>まずは、あなたの事業への想いを<br>じっくり聞かせてください。</p>
-                    <p>「丸め込まれそう」という不安も、<br>「作って終わり」の心配も、<br>対話を重ねながら解消していきます。</p>
-                    <p>あなたの事業の歩幅に合わせて、<br>聞くことから丁寧に設計し、<br>公開したあとの集客まで伴走します。</p>
+                    <p>建設業界15年、運送業界17年。<br>現場のリアルを知る私たちが、あなたの会社の強みを形にします。</p>
+                    <p>「専門用語が通じない」「現場の忙しさを分かってくれない」<br>そんな制作会社とのやり取りのストレスはもう不要です。</p>
+                    <p>元請けからの信頼獲得も、若手職人・ドライバーの採用も。<br>業界の商習慣を熟知したパートナーが、聞くことから丁寧に設計し、<br>成果が出るまで伴走します。</p>
                 </div>
                 <div class="fv-subs">
                     <?php
@@ -142,6 +149,28 @@ $fallback_works = array(
                     <?php endforeach; ?>
                 </div>
             <?php endfor; ?>
+        </div>
+    </section>
+
+    <section class="concerns" aria-labelledby="concerns-title">
+        <div class="section-head">
+            <span class="accent-line" aria-hidden="true"></span>
+            <h2 class="section-title" id="concerns-title">建設業・運送業の社長様、こんなお悩みはありませんか？</h2>
+        </div>
+        <div class="concerns-card">
+            <ul class="concerns-list">
+                <?php foreach ($concerns as $concern) : ?>
+                    <li>
+                        <span class="concerns-check" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.2 4.2L19 7"></path>
+                            </svg>
+                        </span>
+                        <span><?php echo esc_html($concern); ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+            <p class="concerns-close">そのお悩み、現場経験32年のAshika Worksがすべて解決します。</p>
         </div>
     </section>
 

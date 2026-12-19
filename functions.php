@@ -169,6 +169,20 @@ add_filter('excerpt_more', function () {
     return '…';
 });
 
+function ashika_favicon_tags() {
+    $relative = 'assets/images/favicon.png';
+    $path = get_theme_file_path($relative);
+    if (!file_exists($path)) {
+        return;
+    }
+
+    $url = get_theme_file_uri($relative);
+    echo '<link rel="icon" href="' . esc_url($url) . '" type="image/png">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($url) . '">' . "\n";
+}
+
+add_action('wp_head', 'ashika_favicon_tags', 2);
+
 add_action('wp_enqueue_scripts', function () {
     $dir = get_template_directory();
     $uri = get_template_directory_uri();

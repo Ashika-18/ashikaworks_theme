@@ -183,6 +183,41 @@ function ashika_favicon_tags() {
 
 add_action('wp_head', 'ashika_favicon_tags', 2);
 
+function ashika_archive_meta_description() {
+    if (is_home()) {
+        return 'AshikaWorksからのお知らせや最新情報、制作・運用の更新履歴を掲載しています。';
+    }
+
+    if (is_post_type_archive('works')) {
+        return '建設業・運送業向けのWebサイトやShopify構築など、AshikaWorksの制作実績一覧ページです。';
+    }
+
+    return '';
+}
+
+function ashika_filter_ssp_description($description) {
+    $custom = ashika_archive_meta_description();
+    return $custom !== '' ? $custom : $description;
+}
+
+add_filter('ssp_output_description', 'ashika_filter_ssp_description');
+add_filter('ssp_output_og_description', 'ashika_filter_ssp_description');
+
+function ashika_output_archive_meta_description() {
+    if (defined('SSP_VERSION')) {
+        return;
+    }
+
+    $description = ashika_archive_meta_description();
+    if ($description === '') {
+        return;
+    }
+
+    echo '<meta name="description" content="' . esc_attr($description) . '">' . "\n";
+}
+
+add_action('wp_head', 'ashika_output_archive_meta_description', 1);
+
 add_action('wp_enqueue_scripts', function () {
     $dir = get_template_directory();
     $uri = get_template_directory_uri();

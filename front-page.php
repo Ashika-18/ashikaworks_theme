@@ -103,7 +103,7 @@ $fallback_works = array(
                 </div>
             </div>
 
-            <p class="fv-vertical">現場がわかる<span class="is-gold">、</span>ＷＥＢ制作<span class="is-gold">。</span></p>
+            <h1 class="fv-vertical">現場がわかる<span class="is-gold">、</span>ＷＥＢ制作<span class="is-gold">。</span></h1>
 
             <div class="fv-side">
                 <div class="fv-lead">
